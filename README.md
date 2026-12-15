@@ -66,8 +66,7 @@ Useful contributions include verified device behavior, integration examples, doc
 
 - [HEIMAN official website](https://www.heimantech.com/)
 - [Matter SDK (connectedhomeip)](https://github.com/project-chip/connectedhomeip)
-- [Matter manufacturer-specific extension guide (Google Home)](https://developers.home.google.com/matter/extensions/sample-cluster)
-- [Community controller-side HEIMAN cluster model](https://github.com/matter-js/matterjs-server/blob/main/packages/custom-clusters/src/clusters/heiman.ts)
+
 
 ## Licensing
 
