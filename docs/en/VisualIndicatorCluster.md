@@ -1,6 +1,19 @@
 # Visual Indicator Cluster
 
-[中文](../zh-CN/VisualIndicatorCluster.md)
+[Home](../../README.md) · [Cluster index](README.md) · [中文](../zh-CN/VisualIndicatorCluster.md)
+
+## Table of contents
+
+- [1 Overview](#1-overview)
+- [2 Cluster ID](#2-cluster-id)
+- [3 Revision History](#3-revision-history)
+- [4 Features](#4-features)
+- [5 Data Types](#5-data-types)
+- [6 Attributes](#6-attributes)
+  - [6.1 IndicatorLightOnOffControl Attribute](#61-indicatorlightonoffcontrol-attribute)
+  - [6.2 IndicatorLightLevelControl Attribute](#62-indicatorlightlevelcontrol-attribute)
+- [7 Commands](#7-commands)
+- [8 Events](#8-events)
 
 ## 1 Overview
 

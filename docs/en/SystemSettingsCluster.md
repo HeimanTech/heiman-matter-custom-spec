@@ -1,6 +1,22 @@
 # System Settings Cluster
 
-[中文](../zh-CN/SystemSettingsCluster.md)
+[Home](../../README.md) · [Cluster index](README.md) · [中文](../zh-CN/SystemSettingsCluster.md)
+
+## Table of contents
+
+- [1 Overview](#1-overview)
+- [2 Cluster ID](#2-cluster-id)
+- [3 Revision History](#3-revision-history)
+- [4 Features](#4-features)
+- [5 Data Types](#5-data-types)
+  - [5.1 DoNotDisturbScheduleStruct](#51-donotdisturbschedulestruct)
+- [6 Attributes](#6-attributes)
+  - [6.1 DoNotDisturbEnabled Attribute](#61-donotdisturbenabled-attribute)
+  - [6.2 DoNotDisturbSchedule Attribute](#62-donotdisturbschedule-attribute)
+  - [6.3 DiagnosticsEnable Attribute](#63-diagnosticsenable-attribute)
+- [7 Commands](#7-commands)
+  - [7.1 PermitChildDeviceJoin Command](#71-permitchilddevicejoin-command)
+- [8 Events](#8-events)
 
 ## 1 Overview
 

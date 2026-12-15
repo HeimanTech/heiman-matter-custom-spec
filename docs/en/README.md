@@ -1,18 +1,29 @@
 # Matter Manufacturer-Specific Clusters
 
-[中文](../zh-CN/README.md)
+[Home](../../README.md) · [中文](../zh-CN/README.md)
 
-The Chinese Markdown documents are the source for the cluster definitions. The English versions are listed below.
+The Chinese Markdown documents are the source for the cluster definitions. The table links to individual sections in English.
+
+## Table of contents
+
+- [1 Cluster List](#1-cluster-list)
+- [2 Attribute Table Columns](#2-attribute-table-columns)
+- [3 Constraint Notation](#3-constraint-notation)
+- [4 Quality Notation](#4-quality-notation)
+- [5 Fallback Notation](#5-fallback-notation)
+- [6 Access Notation](#6-access-notation)
+- [7 Conformance Notation](#7-conformance-notation)
+- [8 References](#8-references)
 
 ## 1 Cluster List
 
-| Category | 中文 | English |
-| --- | --- | --- |
-| Temperature and humidity | [中文](../zh-CN/TemperatureHumidityCluster.md) | [English](TemperatureHumidityCluster.md) |
-| Smoke and carbon monoxide | [中文](../zh-CN/SmokeCOCluster.md) | [English](SmokeCOCluster.md) |
-| Visual indicators | [中文](../zh-CN/VisualIndicatorCluster.md) | [English](VisualIndicatorCluster.md) |
-| Sound | [中文](../zh-CN/SoundCluster.md) | [English](SoundCluster.md) |
-| System settings | [中文](../zh-CN/SystemSettingsCluster.md) | [English](SystemSettingsCluster.md) |
+| Cluster ID | Cluster | Features | Data Types | Attributes | Commands | Events |
+| --- | --- | --- | --- | --- | --- | --- |
+| `0x120BFE90` | [Temperature and Humidity](TemperatureHumidityCluster.md) | [Features](TemperatureHumidityCluster.md#4-features) | [Data Types](TemperatureHumidityCluster.md#5-data-types) | [Attributes](TemperatureHumidityCluster.md#6-attributes) | [Commands](TemperatureHumidityCluster.md#7-commands) | [Events](TemperatureHumidityCluster.md#8-events) |
+| `0x120BFE91` | [Smoke and Carbon Monoxide](SmokeCOCluster.md) | [Features](SmokeCOCluster.md#4-features) | [Data Types](SmokeCOCluster.md#5-data-types) | [Attributes](SmokeCOCluster.md#6-attributes) | — | — |
+| `0x120BFE92` | [Visual Indicator](VisualIndicatorCluster.md) | [Features](VisualIndicatorCluster.md#4-features) | [Data Types](VisualIndicatorCluster.md#5-data-types) | [Attributes](VisualIndicatorCluster.md#6-attributes) | [Commands](VisualIndicatorCluster.md#7-commands) | [Events](VisualIndicatorCluster.md#8-events) |
+| `0x120BFE93` | [Sound](SoundCluster.md) | [Features](SoundCluster.md#4-features) | [Data Types](SoundCluster.md#5-data-types) | [Attributes](SoundCluster.md#6-attributes) | [Commands](SoundCluster.md#7-commands) | [Events](SoundCluster.md#8-events) |
+| `0x120BFEFF` | [System Settings](SystemSettingsCluster.md) | [Features](SystemSettingsCluster.md#4-features) | [Data Types](SystemSettingsCluster.md#5-data-types) | [Attributes](SystemSettingsCluster.md#6-attributes) | [Commands](SystemSettingsCluster.md#7-commands) | [Events](SystemSettingsCluster.md#8-events) |
 
 ## 2 Attribute Table Columns
 

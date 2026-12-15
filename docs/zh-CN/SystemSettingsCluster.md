@@ -1,6 +1,22 @@
 # 系统设置 Cluster
 
-[English](../en/SystemSettingsCluster.md)
+[首页](../../README.md) · [Cluster 索引](README.md) · [English](../en/SystemSettingsCluster.md)
+
+## 目录
+
+- [1 概述](#1-概述)
+- [2 Cluster ID](#2-cluster-id)
+- [3 修订历史](#3-修订历史)
+- [4 Features](#4-features)
+- [5 数据类型](#5-数据类型)
+  - [5.1 DoNotDisturbScheduleStruct](#51-donotdisturbschedulestruct)
+- [6 属性](#6-属性)
+  - [6.1 DoNotDisturbEnabled 属性](#61-donotdisturbenabled-属性)
+  - [6.2 DoNotDisturbSchedule 属性](#62-donotdisturbschedule-属性)
+  - [6.3 DiagnosticsEnable 属性](#63-diagnosticsenable-属性)
+- [7 命令](#7-命令)
+  - [7.1 PermitChildDeviceJoin 命令](#71-permitchilddevicejoin-命令)
+- [8 事件](#8-事件)
 
 ## 1 概述
 

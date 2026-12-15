@@ -1,6 +1,19 @@
 # Smoke and Carbon Monoxide Cluster
 
-[中文](../zh-CN/SmokeCOCluster.md)
+[Home](../../README.md) · [Cluster index](README.md) · [中文](../zh-CN/SmokeCOCluster.md)
+
+## Table of contents
+
+- [1 Overview](#1-overview)
+- [2 Cluster ID](#2-cluster-id)
+- [3 Revision History](#3-revision-history)
+- [4 Features](#4-features)
+- [5 Data Types](#5-data-types)
+  - [5.1 SmokeParticleTypeEnum](#51-smokeparticletypeenum)
+- [6 Attributes](#6-attributes)
+  - [6.0 SmokeRawValue Attribute](#60-smokerawvalue-attribute)
+  - [6.1 SmokeParticleType Attribute](#61-smokeparticletype-attribute)
+- [7 Standard Interface References](#7-standard-interface-references)
 
 ## 1 Overview
 
@@ -27,14 +40,17 @@ This cluster defines manufacturer-specific capabilities for smoke and carbon mon
 
 ## 5 Data Types
 
-### 5.1 SmokeWaterMistStateEnum
+### 5.1 SmokeParticleTypeEnum
 
-This enum8 type represents the water mist detection state.
+This enum8 type represents the particle type identified by the smoke sensor.
 
 | Value | Name | Description |
 | --- | --- | --- |
-| 0 | Normal | No water mist detected. |
-| 1 | WaterMistDetected | Water mist detected. |
+| 0 | Normal | Normal (default) |
+| 1 | WaterMist | Water mist |
+| 2 | CookingFumes | Cooking fumes |
+| 3 | Wood | Wood |
+| 4 | Foam | Foam |
 
 ## 6 Attributes
 
@@ -42,18 +58,18 @@ Field names and symbols follow the [repository conventions](README.md).
 
 | ID | Name | Type | Constraint | Quality | Fallback | Access | Conformance |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0x0000 | SmokeADValue | list[uint8] | TBD | X | null | R V | O |
-| 0x0001 | SmokeWaterMistState | SmokeWaterMistStateEnum | 0 to 1 | X | null | R V | O |
+| 0x0000 | SmokeRawValue | list[uint8] | TBD | X | null | R V | O |
+| 0x0001 | SmokeParticleType | SmokeParticleTypeEnum | 0 to 4 | X | null | R V | O |
 
-### 6.0 SmokeADValue Attribute
+### 6.0 SmokeRawValue Attribute
 
 The smoke sensor's ADC samples as a list of uint8 values in ADC counts.
 
-### 6.1 SmokeWaterMistState Attribute
+### 6.1 SmokeParticleType Attribute
 
-The water mist detection state is defined by `SmokeWaterMistStateEnum`. A value of 0 indicates no water mist detected. A value of 1 indicates water mist detected. A null value means the current state is unknown.
+This attribute reports the particle type identified by the smoke sensor, as defined by `SmokeParticleTypeEnum`. It defaults to 0 (Normal). The sensor reports `null` when it cannot determine the particle type.
 
-This attribute reports the water mist detection result. The actual smoke alarm state remains governed by the smoke alarm logic. The decision policy for simultaneous water mist and smoke is pending.
+The particle type does not directly override the smoke alarm state. The decision policy for simultaneous water mist and smoke is pending.
 
 ## 7 Standard Interface References
 

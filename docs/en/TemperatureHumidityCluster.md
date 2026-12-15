@@ -1,6 +1,35 @@
 # Temperature and Humidity Cluster
 
-[中文](../zh-CN/TemperatureHumidityCluster.md)
+[Home](../../README.md) · [Cluster index](README.md) · [中文](../zh-CN/TemperatureHumidityCluster.md)
+
+## Table of contents
+
+- [1 Overview](#1-overview)
+- [2 Cluster ID](#2-cluster-id)
+- [3 Revision History](#3-revision-history)
+- [4 Features](#4-features)
+- [5 Data Types](#5-data-types)
+- [6 Attributes](#6-attributes)
+  - [6.1 TemperatureOffset Attribute](#61-temperatureoffset-attribute)
+  - [6.2 HumidityOffset Attribute](#62-humidityoffset-attribute)
+  - [6.3 DewPointTemperature Attribute](#63-dewpointtemperature-attribute)
+  - [6.4 DewPointHighThreshold Attribute](#64-dewpointhighthreshold-attribute)
+  - [6.5 DewPointLowThreshold Attribute](#65-dewpointlowthreshold-attribute)
+  - [6.6 TemperatureHumidityIndex Attribute](#66-temperaturehumidityindex-attribute)
+  - [6.7 THILowThreshold Attribute](#67-thilowthreshold-attribute)
+  - [6.8 THIHighThreshold Attribute](#68-thihighthreshold-attribute)
+  - [6.9 HeatIndex Attribute](#69-heatindex-attribute)
+  - [6.10 HeatIndexHighThreshold Attribute](#610-heatindexhighthreshold-attribute)
+  - [6.11 HeatIndexLowThreshold Attribute](#611-heatindexlowthreshold-attribute)
+  - [6.12 TemperatureHighThreshold Attribute](#612-temperaturehighthreshold-attribute)
+  - [6.13 HumidityHighThreshold Attribute](#613-humidityhighthreshold-attribute)
+  - [6.14 TemperatureLowThreshold Attribute](#614-temperaturelowthreshold-attribute)
+  - [6.15 HumidityLowThreshold Attribute](#615-humiditylowthreshold-attribute)
+  - [6.16 VPD Attribute](#616-vpd-attribute)
+  - [6.17 VPDHighThreshold Attribute](#617-vpdhighthreshold-attribute)
+  - [6.18 VPDLowThreshold Attribute](#618-vpdlowthreshold-attribute)
+- [7 Commands](#7-commands)
+- [8 Events](#8-events)
 
 ## 1 Overview
 

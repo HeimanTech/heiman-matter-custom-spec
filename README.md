@@ -1,94 +1,66 @@
 # HEIMAN Matter Custom Specification
 
-**Extending Matter device capabilities through openly documented manufacturer-specific interfaces.**
+[English specifications](docs/en/README.md) · [中文协议规范](docs/zh-CN/README.md)
 
-## About HEIMAN and Matter
+This repository documents HEIMAN manufacturer-specific Matter clusters for controller developers and integration partners. HEIMAN's vendor ID is `0x120B` (4619).
 
-HEIMAN is among the early device manufacturers to invest in Matter, with development work dating back to 2021. As a manufacturer specializing in connected safety devices, we have also advocated for broader Matter support for smoke and carbon monoxide (CO) alarms. Support for the Smoke CO Alarm device type was introduced in **Matter 1.2**, released in October 2023, and HEIMAN was among the early manufacturers to certify Matter smoke and CO alarm products.
+## Table of contents
 
-We see Matter as more than a common way to commission and connect devices. Its long-term value depends on how much of a device's real functionality can be used consistently across different ecosystems.
+- [Cluster specifications](#cluster-specifications)
+  - [Legacy cluster](#legacy-cluster)
+- [Integration guidance](#integration-guidance)
+- [Specification status](#specification-status)
+- [About HEIMAN and Matter](#about-heiman-and-matter)
+- [Community collaboration](#community-collaboration)
+- [Resources](#resources)
+- [Licensing](#licensing)
 
-Standardization is a collaborative process, and expanding a shared specification takes time. In the meantime, products continue to evolve: they may offer additional controls, diagnostics, operating modes, and safety-related status information that do not yet have an appropriate standardized Matter representation.
+## Cluster specifications
 
-**We are publishing HEIMAN's manufacturer-specific Matter interface specifications so ecosystem developers can support these capabilities today, without waiting for every feature to be incorporated into a future Matter release.**
+For new integrations, use standard Matter clusters wherever they cover the required functionality. For additional HEIMAN features, choose the relevant cluster below and verify support on the device.
 
-Our intention is to make the interfaces understandable, implementable, and verifiable by Matter controller developers, open-source projects, platform providers, and integration partners. By documenting the same on-wire behavior for everyone, we hope to improve compatibility and give users access to more of the functionality already available in their HEIMAN products.
-
-For historical context, see the [Matter 1.2 announcement from the Connectivity Standards Alliance](https://csa-iot.org/newsroom/matter-1-2-arrives-with-nine-new-device-types-improvements-across-the-board/) and [HEIMAN's Matter 1.2 smoke and CO alarm announcement](https://www.heimantech.com/news/exclusive-heiman-smoke-alarm-and-carbon-monoxide-alarm-among-the-first-globally-to-obtain-matter-12-certification).
-
-## Purpose of this repository
-
-This repository provides reference specifications for HEIMAN manufacturer-specific Matter clusters, attributes, commands, and events, including their identifiers, data types, interactions, and expected behavior.
-
-Our approach is based on three commitments:
-
-- **Support the Matter standard.** We prioritize standard device types and clusters when they cover the required functionality, and we remain supportive of bringing broadly useful capabilities into future Matter specifications.
-- **Expose practical functionality sooner.** Where current standardized clusters do not cover a supported HEIMAN feature, a documented manufacturer-specific extension can offer an integration path without delaying product development or ecosystem support.
-- **Keep interoperability and safety intact.** Custom features must coexist with standard Matter behavior and must not weaken local safety mechanisms, device certification requirements, or the user's ability to operate the device through ordinary Matter interfaces.
-
-These interfaces are **manufacturer-specific extensions, not official Matter standard clusters**. Their publication does not imply endorsement or support by the Connectivity Standards Alliance (CSA) or any individual Matter ecosystem. A specification describes an interface; an ecosystem must still choose to implement it, and each device's actual support depends on its model and firmware.
-
-## Design principles
-
-- **Standard Matter first.** Use the official Matter data model for functionality already covered by applicable standard clusters.
-- **Extensions, not replacements.** Additional HEIMAN capabilities should complement standard device behavior without breaking normal Matter interoperability.
-- **Documented on-wire behavior.** Publish identifiers, data types, value definitions, access rules, command payloads, and applicable firmware versions.
-- **Discoverable and optional.** Controllers should inspect the device's endpoints and supported clusters rather than assuming every HEIMAN device implements every extension.
-- **Backward-compatible evolution.** Preserve published wire semantics wherever possible and document any version-specific differences.
-- **Safety by design.** Remote operations must respect the device's local safety logic, certification constraints, and user protections.
-
-## Specifications
-
-| Cluster | Cluster ID | Purpose | Documentation status |
+| Cluster ID | Cluster | English | 中文 |
 | --- | --- | --- | --- |
-| HEIMAN Custom Cluster | `0x120BFC01` | Manufacturer-specific sensor state and auxiliary control | [Draft reference](specs/heiman-custom-cluster-fc01.md) |
+| `0x120BFE90` | TemperatureHumidity | [Temperature and humidity](docs/en/TemperatureHumidityCluster.md) | [温湿度](docs/zh-CN/TemperatureHumidityCluster.md) |
+| `0x120BFE91` | SmokeCO | [Smoke and carbon monoxide](docs/en/SmokeCOCluster.md) | [烟雾与一氧化碳](docs/zh-CN/SmokeCOCluster.md) |
+| `0x120BFE92` | VisualIndicator | [Visual indicators](docs/en/VisualIndicatorCluster.md) | [视觉指示](docs/zh-CN/VisualIndicatorCluster.md) |
+| `0x120BFE93` | Sound | [Sound](docs/en/SoundCluster.md) | [声音](docs/zh-CN/SoundCluster.md) |
+| `0x120BFEFF` | SystemSettings | [System settings](docs/en/SystemSettingsCluster.md) | [系统设置](docs/zh-CN/SystemSettingsCluster.md) |
 
-**HEIMAN Vendor ID:** `0x120B` (4619 decimal).
+The [English guide](docs/en/README.md) and [中文指南](docs/zh-CN/README.md) explain attribute tables, access permissions, and conformance rules. The Chinese documents are the primary specifications.
 
-The initial reference reflects publicly available controller-side definitions. It is **not yet a complete manufacturer-validated wire specification**. The technical document distinguishes confirmed interface declarations from details still requiring device/firmware verification. Additional clusters and product-specific profiles will be added as they are validated.
+### Legacy cluster
 
-## What integrators can do
+**[HEIMAN Custom Cluster (`0x120BFC01`)](legcy/heiman-custom-cluster-fc01.md) is retained for compatibility with existing devices. We do not recommend it for new development.**
 
-Depending on the device model, firmware version, endpoint, and enabled features, a HEIMAN manufacturer-specific cluster may expose additional status or control capabilities, including:
-
-- Sensor tamper and preheating states.
-- Device-specific operating modes.
-- Siren-related state and auxiliary control.
-- LED indicator settings.
-- Other model-specific behavior documented in future revisions.
-
-**Not all features are supported on every product.** Do not infer availability from the manufacturer alone.
+The FC01 reference is based on a community controller implementation and still requires firmware validation. For existing integrations, check which clusters the device advertises before switching to a newer interface.
 
 ## Integration guidance
 
 1. Commission the device through a normal Matter flow and read the Basic Information and Descriptor clusters.
 2. Identify the relevant endpoint and verify that it advertises the target HEIMAN cluster in its `ServerList`.
 3. Read the cluster's `AttributeList`, `AcceptedCommandList`, and other available global attributes to determine actual capabilities.
-4. Match the device's model and firmware version against the applicable specification profile.
+4. Check the model and firmware against any documented compatibility limits.
 5. Use the specified Matter interaction (Read, Subscribe, Write, or Invoke), with appropriate access permissions.
 6. Handle unsupported attributes, commands, and values gracefully. Keep all standard Matter functions working even when custom extensions are unavailable.
 
 For safety-related products, the physical device remains authoritative. A controller must not assume that a successful command has changed the underlying hazard state or that remote mute/siren functions may override mandatory alarms.
 
-## Compatibility and release policy
+## Specification status
 
-The intent is to publish a stable contract for each supported extension. Each specification should identify its implementation status and document:
+These extensions are specific to HEIMAN. Support varies by product, firmware, and controller. Verify details marked *TBD* or *to be confirmed* against the target firmware before relying on them.
 
-- Cluster and member identifiers, types, access permissions, and semantics.
-- Optional versus required members and supported device/firmware combinations.
-- Accepted ranges, units, defaults, and error behavior.
-- Event or reporting behavior and any rate or timing constraints.
-- Changes that are backward compatible and changes requiring a new revision.
+## About HEIMAN and Matter
 
-A cluster definition is not proof that a particular device firmware supports it. Treat the **product and firmware support matrix** in each specification as the source of truth once published.
+HEIMAN is among the early device manufacturers to invest in Matter, with development work dating back to 2021. As a manufacturer specializing in connected safety devices, we have also advocated for broader Matter support for smoke and carbon monoxide (CO) alarms. Support for the Smoke CO Alarm device type was introduced in **Matter 1.2**, released in October 2023, and HEIMAN was among the early manufacturers to certify Matter smoke and CO alarm products.
+
+For historical context, see the [Matter 1.2 announcement from the Connectivity Standards Alliance](https://csa-iot.org/newsroom/matter-1-2-arrives-with-nine-new-device-types-improvements-across-the-board/) and [HEIMAN's Matter 1.2 smoke and CO alarm announcement](https://www.heimantech.com/news/exclusive-heiman-smoke-alarm-and-carbon-monoxide-alarm-among-the-first-globally-to-obtain-matter-12-certification).
 
 ## Community collaboration
 
 Developers of Matter ecosystems, open-source controllers, and connected-home applications are welcome to use these documents as integration references and provide feedback through repository issues or pull requests when access is available.
 
 Useful contributions include verified device behavior, integration examples, documentation corrections, and reports of cross-platform compatibility issues. Please include the product model, firmware version, Matter controller or SDK version, endpoint, cluster/member ID, and reproduction steps where relevant. Remove credentials, pairing codes, network identifiers, and personal information from logs.
-
-HEIMAN welcomes discussion about moving broadly useful capabilities into future standardized Matter functionality. Maintaining this repository is a way to support interoperability now; it is not intended to compete with or fragment Matter.
 
 ## Resources
 
@@ -97,12 +69,14 @@ HEIMAN welcomes discussion about moving broadly useful capabilities into future 
 - [Matter manufacturer-specific extension guide (Google Home)](https://developers.home.google.com/matter/extensions/sample-cluster)
 - [Community controller-side HEIMAN cluster model](https://github.com/matter-js/matterjs-server/blob/main/packages/custom-clusters/src/clusters/heiman.ts)
 
-## Specification status and licensing
+## Licensing
 
-**Status:** Initial public-reference draft, November 2026. Technical details marked *to be confirmed* must be checked against HEIMAN firmware before being treated as a stable implementation contract.
+HEIMAN welcomes developers to consult these specifications when building and testing Matter integrations. You can link to a cluster document or a specific section from your project. For a reference that stays tied to the version you tested, use a link to the relevant commit.
 
-**Licensing:** A reuse license has not yet been selected for this repository. HEIMAN should add a `LICENSE` file before making the repository publicly reusable; public GitHub visibility alone does not grant a general reuse license.
+**Reusing documentation and artwork**
 
----
+HEIMAN has not published a general license to copy, adapt, or redistribute the documentation or artwork in this repository. To request permission to reproduce a table, publish a translation, or include the HEIMAN logo in your project, contact [HEIMAN](https://www.heimantech.com/). Include the file or section, the changes you plan to make, and where you intend to distribute the material.
 
-**HEIMAN — Extending Matter capabilities, preserving Matter interoperability.**
+**Third-party materials**
+
+For linked Matter specifications, SDK code, and community implementations, consult the license or terms published by each source. The [legacy FC01 reference](legcy/heiman-custom-cluster-fc01.md#9-references) lists the sources used for that cluster.

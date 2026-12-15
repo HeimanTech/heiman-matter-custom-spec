@@ -1,5 +1,25 @@
 # HEIMAN Custom Cluster (`0x120BFC01`)
 
+> **Legacy cluster.** FC01 is retained for compatibility with existing devices and is not recommended for new development. See the [current cluster specifications](../README.md#cluster-specifications).
+
+[Home](../README.md) · [Cluster index](../README.md#cluster-specifications)
+
+## Table of contents
+
+- [1. Scope](#1-scope)
+  - [1.1 Identifier conventions](#11-identifier-conventions)
+- [2. Attributes](#2-attributes)
+  - [2.1 Required metadata before declaring an attribute stable](#21-required-metadata-before-declaring-an-attribute-stable)
+- [3. Commands](#3-commands)
+  - [3.1 `mutingSensor` — command `0x00`](#31-mutingsensor--command-0x00)
+  - [3.2 `sirenActivate` — command `0x01`](#32-sirenactivate--command-0x01)
+- [4. Discovery and interaction](#4-discovery-and-interaction)
+- [5. Safety, privacy, and security](#5-safety-privacy-and-security)
+- [6. Product and firmware support matrix](#6-product-and-firmware-support-matrix)
+- [7. Compatibility and versioning](#7-compatibility-and-versioning)
+- [8. Validation checklist for a stable release](#8-validation-checklist-for-a-stable-release)
+- [9. References](#9-references)
+
 | Property | Value |
 | --- | --- |
 | Specification status | **Draft / pending HEIMAN firmware validation** |
@@ -12,7 +32,7 @@
 | Endpoint | Product-dependent; discover from the Descriptor cluster |
 | Applicable products / firmware | **To be published by HEIMAN** |
 
-> **Implementation status:** The member identifiers and types below are derived from the publicly available Matter Server community definition linked under [References](#references). They are a starting point for HEIMAN's own specification, not proof of support on every product. Enumerated values, physical units, reporting behavior, authorization requirements, and firmware coverage remain subject to device-side confirmation unless explicitly stated.
+> **Implementation status:** The member identifiers and types below are derived from the publicly available Matter Server community definition linked under [References](#9-references). They are a starting point for HEIMAN's own specification, not proof of support on every product. Enumerated values, physical units, reporting behavior, authorization requirements, and firmware coverage remain subject to device-side confirmation unless explicitly stated.
 
 ## 1. Scope
 

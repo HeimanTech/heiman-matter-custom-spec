@@ -1,6 +1,25 @@
 # 声音 Cluster
 
-[English](../en/SoundCluster.md)
+[首页](../../README.md) · [Cluster 索引](README.md) · [English](../en/SoundCluster.md)
+
+## 目录
+
+- [1 概述](#1-概述)
+- [2 Cluster ID](#2-cluster-id)
+- [3 修订历史](#3-修订历史)
+- [4 Features](#4-features)
+- [5 数据类型](#5-数据类型)
+  - [5.1 SoundBitmap](#51-soundbitmap)
+  - [5.2 VolumeLevelEnum](#52-volumelevelenum)
+- [6 属性](#6-属性)
+  - [6.1 VolumePercent 属性](#61-volumepercent-属性)
+  - [6.2 VolumeLevel 属性](#62-volumelevel-属性)
+  - [6.3 SupportedSounds 属性](#63-supportedsounds-属性)
+- [7 命令](#7-命令)
+  - [7.1 StartSiren 命令](#71-startsiren-命令)
+  - [7.2 StopSiren 命令](#72-stopsiren-命令)
+  - [7.3 Mute 命令](#73-mute-命令)
+- [8 事件](#8-事件)
 
 ## 1 概述
 

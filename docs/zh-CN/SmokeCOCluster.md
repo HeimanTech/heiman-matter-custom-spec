@@ -1,6 +1,19 @@
 # 烟雾与 CO Cluster
 
-[English](../en/SmokeCOCluster.md)
+[首页](../../README.md) · [Cluster 索引](README.md) · [English](../en/SmokeCOCluster.md)
+
+## 目录
+
+- [1 概述](#1-概述)
+- [2 Cluster ID](#2-cluster-id)
+- [3 修订历史](#3-修订历史)
+- [4 Features](#4-features)
+- [5 数据类型](#5-数据类型)
+  - [5.1 SmokeParticleTypeEnum](#51-smokeparticletypeenum)
+- [6 属性](#6-属性)
+  - [6.0 SmokeRawValue 属性](#60-smokerawvalue-属性)
+  - [6.1 SmokeParticleType 属性](#61-smokeparticletype-属性)
+- [7 标准接口参考](#7-标准接口参考)
 
 ## 1 概述
 
@@ -27,14 +40,17 @@
 
 ## 5 数据类型
 
-### 5.1 SmokeWaterMistStateEnum
+### 5.1 SmokeParticleTypeEnum
 
-基于 enum8，表示水雾检测状态。
+基于 enum8，表示烟雾传感器识别的颗粒类型。
 
 | Value | Name | 说明 |
 | --- | --- | --- |
-| 0 | Normal | 未检测到水雾。 |
-| 1 | WaterMistDetected | 检测到水雾。 |
+| 0 | Normal | 正常（默认值） |
+| 1 | WaterMist | 水雾 |
+| 2 | CookingFumes | 油烟 |
+| 3 | Wood | 木材 |
+| 4 | Foam | 泡沫 |
 
 ## 6 属性
 
@@ -42,18 +58,18 @@
 
 | ID | Name | Type | Constraint | Quality | Fallback | Access | Conformance |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0x0000 | SmokeADValue | list[uint8] | 待定 | X | null | R V | O |
-| 0x0001 | SmokeWaterMistState | SmokeWaterMistStateEnum | 0 to 1 | X | null | R V | O |
+| 0x0000 | SmokeRawValue | list[uint8] | 待定 | X | null | R V | O |
+| 0x0001 | SmokeParticleType | SmokeParticleTypeEnum | 0 to 4 | X | null | R V | O |
 
-### 6.0 SmokeADValue 属性
+### 6.0 SmokeRawValue 属性
 
 烟雾传感器的 AD 采样数值，类型为 list[uint8]，单位为 ADC 计数。
 
-### 6.1 SmokeWaterMistState 属性
+### 6.1 SmokeParticleType 属性
 
-水雾检测状态，取值见 SmokeWaterMistStateEnum。0 表示未检测到水雾，1 表示检测到水雾；null 表示当前无法确定状态。
+本属性报告烟雾传感器识别的颗粒类型，取值见 `SmokeParticleTypeEnum`。默认值为 0（正常）。无法确定颗粒类型时返回 `null`。
 
-本属性只表达水雾检测结果，不据此直接覆盖真实烟雾报警状态。水雾与烟雾同时存在时的判定策略后续确定。
+颗粒类型不直接覆盖烟雾报警状态。水雾与烟雾同时存在时的判定策略后续确定。
 
 ## 7 标准接口参考
 

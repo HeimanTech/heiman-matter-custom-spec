@@ -1,6 +1,25 @@
 # Sound Cluster
 
-[中文](../zh-CN/SoundCluster.md)
+[Home](../../README.md) · [Cluster index](README.md) · [中文](../zh-CN/SoundCluster.md)
+
+## Table of contents
+
+- [1 Overview](#1-overview)
+- [2 Cluster ID](#2-cluster-id)
+- [3 Revision History](#3-revision-history)
+- [4 Features](#4-features)
+- [5 Data Types](#5-data-types)
+  - [5.1 SoundBitmap](#51-soundbitmap)
+  - [5.2 VolumeLevelEnum](#52-volumelevelenum)
+- [6 Attributes](#6-attributes)
+  - [6.1 VolumePercent Attribute](#61-volumepercent-attribute)
+  - [6.2 VolumeLevel Attribute](#62-volumelevel-attribute)
+  - [6.3 SupportedSounds Attribute](#63-supportedsounds-attribute)
+- [7 Commands](#7-commands)
+  - [7.1 StartSiren Command](#71-startsiren-command)
+  - [7.2 StopSiren Command](#72-stopsiren-command)
+  - [7.3 Mute Command](#73-mute-command)
+- [8 Events](#8-events)
 
 ## 1 Overview
 

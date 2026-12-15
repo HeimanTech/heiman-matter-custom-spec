@@ -1,6 +1,19 @@
 # 视觉指示 Cluster
 
-[English](../en/VisualIndicatorCluster.md)
+[首页](../../README.md) · [Cluster 索引](README.md) · [English](../en/VisualIndicatorCluster.md)
+
+## 目录
+
+- [1 概述](#1-概述)
+- [2 Cluster ID](#2-cluster-id)
+- [3 修订历史](#3-修订历史)
+- [4 Features](#4-features)
+- [5 数据类型](#5-数据类型)
+- [6 属性](#6-属性)
+  - [6.1 IndicatorLightOnOffControl 属性](#61-indicatorlightonoffcontrol-属性)
+  - [6.2 IndicatorLightLevelControl 属性](#62-indicatorlightlevelcontrol-属性)
+- [7 命令](#7-命令)
+- [8 事件](#8-事件)
 
 ## 1 概述
 
