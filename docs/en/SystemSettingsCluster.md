@@ -1,6 +1,6 @@
 # System Settings Cluster
 
-[Home](../../README.md) · [Cluster index](README.md) · [中文](../zh-CN/SystemSettingsCluster.md)
+[Home](../../README.md) · [Cluster index](README.md)
 
 ## Table of contents
 

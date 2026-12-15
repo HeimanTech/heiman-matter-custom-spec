@@ -1,8 +1,8 @@
 # Matter Manufacturer-Specific Clusters
 
-[Home](../../README.md) · [中文](../zh-CN/README.md)
+[Home](../../README.md)
 
-The Chinese Markdown documents are the source for the cluster definitions. The table links to individual sections in English.
+Use the cluster index to jump directly to a section of each specification.
 
 ## Table of contents
 

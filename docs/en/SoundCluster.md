@@ -1,6 +1,6 @@
 # Sound Cluster
 
-[Home](../../README.md) · [Cluster index](README.md) · [中文](../zh-CN/SoundCluster.md)
+[Home](../../README.md) · [Cluster index](README.md)
 
 ## Table of contents
 

@@ -1,6 +1,6 @@
 # HEIMAN Matter Custom Specification
 
-[English specifications](docs/en/README.md) · [中文协议规范](docs/zh-CN/README.md)
+[Cluster index and notation guide](docs/en/README.md)
 
 This repository documents HEIMAN manufacturer-specific Matter clusters for controller developers and integration partners. HEIMAN's vendor ID is `0x120B` (4619).
 
@@ -19,15 +19,15 @@ This repository documents HEIMAN manufacturer-specific Matter clusters for contr
 
 For new integrations, use standard Matter clusters wherever they cover the required functionality. For additional HEIMAN features, choose the relevant cluster below and verify support on the device.
 
-| Cluster ID | Cluster | English | 中文 |
-| --- | --- | --- | --- |
-| `0x120BFE90` | TemperatureHumidity | [Temperature and humidity](docs/en/TemperatureHumidityCluster.md) | [温湿度](docs/zh-CN/TemperatureHumidityCluster.md) |
-| `0x120BFE91` | SmokeCO | [Smoke and carbon monoxide](docs/en/SmokeCOCluster.md) | [烟雾与一氧化碳](docs/zh-CN/SmokeCOCluster.md) |
-| `0x120BFE92` | VisualIndicator | [Visual indicators](docs/en/VisualIndicatorCluster.md) | [视觉指示](docs/zh-CN/VisualIndicatorCluster.md) |
-| `0x120BFE93` | Sound | [Sound](docs/en/SoundCluster.md) | [声音](docs/zh-CN/SoundCluster.md) |
-| `0x120BFEFF` | SystemSettings | [System settings](docs/en/SystemSettingsCluster.md) | [系统设置](docs/zh-CN/SystemSettingsCluster.md) |
+| Cluster ID | Cluster | Specification |
+| --- | --- | --- |
+| `0x120BFE90` | TemperatureHumidity | [Temperature and humidity](docs/en/TemperatureHumidityCluster.md) |
+| `0x120BFE91` | SmokeCO | [Smoke and carbon monoxide](docs/en/SmokeCOCluster.md) |
+| `0x120BFE92` | VisualIndicator | [Visual indicators](docs/en/VisualIndicatorCluster.md) |
+| `0x120BFE93` | Sound | [Sound](docs/en/SoundCluster.md) |
+| `0x120BFEFF` | SystemSettings | [System settings](docs/en/SystemSettingsCluster.md) |
 
-The [English guide](docs/en/README.md) and [中文指南](docs/zh-CN/README.md) explain attribute tables, access permissions, and conformance rules. The Chinese documents are the primary specifications.
+The [notation guide](docs/en/README.md#2-attribute-table-columns) explains attribute tables, access permissions, and conformance rules.
 
 ### Legacy cluster
 

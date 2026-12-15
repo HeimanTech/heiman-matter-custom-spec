@@ -1,6 +1,6 @@
 # Visual Indicator Cluster
 
-[Home](../../README.md) · [Cluster index](README.md) · [中文](../zh-CN/VisualIndicatorCluster.md)
+[Home](../../README.md) · [Cluster index](README.md)
 
 ## Table of contents
 
