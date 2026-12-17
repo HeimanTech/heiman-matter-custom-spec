@@ -33,7 +33,7 @@
 
 ## 1 Overview
 
-This cluster defines temperature and humidity measurements and settings.
+This cluster defines temperature and humidity calibration offsets, dew point temperature, the temperature-humidity index (THI), heat index, vapor pressure deficit (VPD), and related alarm thresholds.
 
 ## 2 Cluster ID
 
@@ -49,14 +49,15 @@ This cluster defines temperature and humidity measurements and settings.
 
 ## 4 Features
 
-| Bit | Code | Feature | Conformance | Description |
-| --- | --- | --- | --- | --- |
+This revision defines no features. `FeatureMap` is `0`.
 
 ## 5 Data Types
 
+This revision defines no custom data types.
+
 ## 6 Attributes
 
-Field names and symbols follow the [repository conventions](README.md).
+Field names and symbols follow the [repository conventions](README.md). All attributes are optional. Clients can use `AttributeList` to discover which attributes a device supports.
 
 | ID | Name | Type | Constraint | Quality | Fallback | Access | Conformance |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -72,12 +73,14 @@ Field names and symbols follow the [repository conventions](README.md).
 | 0x0009 | HeatIndexHighThreshold | int16 | desc | N | MS | RW VM | O |
 | 0x000A | HeatIndexLowThreshold | int16 | desc | N | MS | RW VM | O |
 | 0x000B | TemperatureHighThreshold | int16 | desc | N | MS | RW VM | O |
-| 0x000C | HumidityHighThreshold | uint16 | desc | N | MS | RW VM | O |
+| 0x000C | HumidityHighThreshold | uint16 | 0 to 10000 | N | MS | RW VM | O |
 | 0x000D | TemperatureLowThreshold | int16 | desc | N | MS | RW VM | O |
-| 0x000E | HumidityLowThreshold | uint16 | desc | N | MS | RW VM | O |
+| 0x000E | HumidityLowThreshold | uint16 | 0 to 10000 | N | MS | RW VM | O |
 | 0x000F | VPD | uint16 | min 0 | X | null | R V | O |
 | 0x0010 | VPDHighThreshold | uint16 | desc | N | MS | RW VM | O |
 | 0x0011 | VPDLowThreshold | uint16 | desc | N | MS | RW VM | O |
+
+Each threshold uses the same unit and scale as its corresponding measurement. Products shall specify the measurement range, writable threshold range, and step size. A product may implement either threshold independently. When both are implemented, the low threshold shall be less than the high threshold.
 
 ### 6.1 TemperatureOffset Attribute
 
@@ -93,75 +96,72 @@ The attribute is readable and writable. Its initial value and fallback are both 
 
 ### 6.3 DewPointTemperature Attribute
 
-The dew point temperature is a read-only, nullable int16. The formula, unit, scale, and valid range are pending.
+The dew point temperature is expressed in units of 0.01 °C. For example, `2350` represents 23.50 °C. The device returns `null` when relative humidity is 0 %RH or a valid dew point temperature is unavailable.
 
 ### 6.4 DewPointHighThreshold Attribute
 
-The upper dew point temperature threshold is an int16. The specific range and comparison behavior are pending.
+The upper dew point alarm threshold is expressed in units of 0.01 °C.
 
 ### 6.5 DewPointLowThreshold Attribute
 
-The lower dew point temperature threshold is an int16. The specific range and comparison behavior are pending.
+The lower dew point alarm threshold is expressed in units of 0.01 °C.
 
 ### 6.6 TemperatureHumidityIndex Attribute
 
-The temperature-humidity index (THI) is a read-only, nullable int16. The formula, unit, scale, and valid range are pending.
+This attribute reports the current temperature-humidity index (THI). The index is unitless and has a resolution of 1. The device returns `null` when a valid index is unavailable.
 
 ### 6.7 THILowThreshold Attribute
 
-The lower THI threshold is an int16. The specific range and comparison behavior are pending.
+The lower THI alarm threshold uses the same encoding as `TemperatureHumidityIndex`.
 
 ### 6.8 THIHighThreshold Attribute
 
-The upper THI threshold is an int16. The specific range and comparison behavior are pending.
+The upper THI alarm threshold uses the same encoding as `TemperatureHumidityIndex`.
 
 ### 6.9 HeatIndex Attribute
 
-The heat index, or apparent temperature, is a read-only, nullable int16. The formula, unit, scale, and valid range are pending.
+The apparent temperature is expressed in units of 0.01 °C. For example, `2650` represents 26.50 °C. The device returns `null` when a valid apparent temperature is unavailable.
 
 ### 6.10 HeatIndexHighThreshold Attribute
 
-The upper heat index threshold is an int16. The specific range and comparison behavior are pending.
+The upper apparent temperature alarm threshold is expressed in units of 0.01 °C.
 
 ### 6.11 HeatIndexLowThreshold Attribute
 
-The lower heat index threshold is an int16. The specific range and comparison behavior are pending.
+The lower apparent temperature alarm threshold is expressed in units of 0.01 °C.
 
 ### 6.12 TemperatureHighThreshold Attribute
 
-The upper temperature threshold is an int16. The scale, valid range, and comparison behavior are pending.
+The upper air temperature alarm threshold is expressed in units of 0.01 °C.
 
 ### 6.13 HumidityHighThreshold Attribute
 
-The upper relative humidity threshold is a uint16. The scale, valid range, and comparison behavior are pending.
+The upper relative humidity alarm threshold is expressed in units of 0.01 %RH. For example, `8500` represents 85.00 %RH.
 
 ### 6.14 TemperatureLowThreshold Attribute
 
-The lower temperature threshold is an int16. The scale, valid range, and comparison behavior are pending.
+The lower air temperature alarm threshold is expressed in units of 0.01 °C.
 
 ### 6.15 HumidityLowThreshold Attribute
 
-The lower relative humidity threshold is a uint16. The scale, valid range, and comparison behavior are pending.
+The lower relative humidity alarm threshold is expressed in units of 0.01 %RH.
 
 ### 6.16 VPD Attribute
 
-Vapor pressure deficit (VPD) is a uint16. The unit and scale are pending.
+Vapor pressure deficit (VPD) is the difference between the saturation vapor pressure at the current air temperature and the actual vapor pressure. It is expressed in units of 0.01 kPa. For example, `125` represents 1.25 kPa. The device returns `0` at 100 %RH and `null` when a valid value is unavailable.
 
 ### 6.17 VPDHighThreshold Attribute
 
-The upper VPD threshold is a uint16. The wire unit, permitted range, and threshold comparison behavior are pending.
+The upper VPD alarm threshold is expressed in units of 0.01 kPa. For example, `110` represents 1.10 kPa.
 
 ### 6.18 VPDLowThreshold Attribute
 
-The lower VPD threshold is a uint16. The wire unit, permitted range, and threshold comparison behavior are pending.
+The lower VPD alarm threshold is expressed in units of 0.01 kPa. For example, `60` represents 0.60 kPa.
 
 ## 7 Commands
 
-| ID | Name | Direction | Response | Access | Conformance |
-| --- | --- | --- | --- | --- | --- |
+This revision defines no commands.
 
 ## 8 Events
 
-| ID | Name | Priority | Quality | Access | Conformance |
-| --- | --- | --- | --- | --- | --- |
-| 0x00 | High Vapor Pressure Deficit | TBD | TBD | TBD | TBD |
+This revision defines no events.

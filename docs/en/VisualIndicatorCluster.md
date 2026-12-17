@@ -33,10 +33,11 @@ This cluster defines manufacturer-specific controls for visual indicators.
 
 ## 4 Features
 
-| Bit | Code | Feature | Conformance | Description |
-| --- | --- | --- | --- | --- |
+This revision defines no features. `FeatureMap` is `0`.
 
 ## 5 Data Types
+
+This revision defines no custom data types.
 
 ## 6 Attributes
 
@@ -44,27 +45,25 @@ Field names and symbols follow the [repository conventions](README.md).
 
 | ID | Name | Type | Constraint | Quality | Fallback | Access | Conformance |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0x0000 | IndicatorLightOnOffControl | boolean | True/False | N | MS | RW VM | M |
-| 0x0001 | IndicatorLightLevelControl | uint8 | 0 to 255 | N | MS | RW VM | M |
+| 0x0000 | IndicatorLightOnOffControl | boolean | True/False | N | MS | RW VM | O |
+| 0x0001 | IndicatorLightLevelControl | uint8 | 0 to 255 | N | MS | RW VM | O |
 
 ### 6.1 IndicatorLightOnOffControl Attribute
 
-This attribute controls the master switch for the device's routine indicator lights. When the value is `false`, the device turns off those indicators and retains the brightness setting in `IndicatorLightLevelControl`. When the value is `true`, indicators follow the device's indication logic at the configured brightness. A brightness level of `0` keeps the indicators off.
+This attribute controls the master switch for the device's routine indicator lights. When the value is `false`, the device turns off those indicators and retains any configured brightness setting. When the value is `true`, indicators follow the device's indication logic at the configured brightness. If the device does not implement brightness control, it uses the product’s preset brightness.
 
 The device retains the written switch setting across reboots. The fallback is product-defined.
 
 ### 6.2 IndicatorLightLevelControl Attribute
 
-This attribute controls the brightness level of all indicator lights. Encoded values from `0` to `255` map linearly to brightness levels from `0%` to `100%`. A value of `0` turns the indicators off. Devices that only support on and off treat any nonzero value as on.
+This attribute controls the brightness level of routine indicator lights. Encoded values from `0` to `255` map linearly to brightness levels from `0%` to `100%`. A value of `0` turns the indicators off. Writing a nonzero level while the master switch is off does not turn on the indicators. If the device has no master switch, it uses the configured brightness according to its indication logic. Devices that only support on and off treat any nonzero value as on.
 
 The device retains the written brightness level across reboots. The fallback is product-defined.
 
 ## 7 Commands
 
-| ID | Name | Direction | Response | Access | Conformance |
-| --- | --- | --- | --- | --- | --- |
+This revision defines no commands.
 
 ## 8 Events
 
-| ID | Name | Priority | Quality | Access | Conformance |
-| --- | --- | --- | --- | --- | --- |
+This revision defines no events.

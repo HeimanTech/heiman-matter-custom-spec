@@ -33,10 +33,11 @@
 
 ## 4 Features
 
-| Bit | Code | Feature | Conformance | 说明 |
-| --- | --- | --- | --- | --- |
+本版本未定义 Feature，`FeatureMap` 为 `0`。
 
 ## 5 数据类型
+
+本版本未定义自定义数据类型。
 
 ## 6 属性
 
@@ -44,27 +45,25 @@
 
 | ID | Name | Type | Constraint | Quality | Fallback | Access | Conformance |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0x0000 | IndicatorLightOnOffControl | boolean | True/False | N | MS | RW VM | M |
-| 0x0001 | IndicatorLightLevelControl | uint8 | 0 to 255 | N | MS | RW VM | M |
+| 0x0000 | IndicatorLightOnOffControl | boolean | True/False | N | MS | RW VM | O |
+| 0x0001 | IndicatorLightLevelControl | uint8 | 0 to 255 | N | MS | RW VM | O |
 
 ### 6.1 IndicatorLightOnOffControl 属性
 
-本属性用于读取和设置设备的日常指示灯总开关。设为 `false` 时，设备关闭日常指示灯，并保留 `IndicatorLightLevelControl` 的亮度设置。设为 `true` 时，设备按自身的指示逻辑亮灯，并使用当前亮度设置。亮度为 `0` 时，指示灯保持熄灭。
+本属性用于读取和设置设备的日常指示灯总开关。设为 `false` 时关闭日常指示灯，保留已有的亮度设置。设为 `true` 时，设备按自身的指示逻辑使用当前亮度，未实现亮度属性时使用产品预设亮度。
 
 写入的开关设置在设备重启后保留。Fallback 由产品定义。
 
 ### 6.2 IndicatorLightLevelControl 属性
 
-本属性用于读取和设置所有的指示灯的亮度等级。编码范围为 `0`～`255`，线性对应 `0%`～`100%` 的亮度等级。`0` 表示熄灭。仅支持亮灭的设备将非零值视为点亮。
+本属性用于读取和设置日常指示灯的亮度等级。编码范围为 `0`～`255`，线性对应 `0%`～`100%` 的亮度等级。`0` 表示熄灭。总开关关闭时，写入非零亮度不会点亮指示灯。未实现总开关时，设备按自身的指示逻辑使用设置的亮度。仅支持亮灭的设备将非零值视为开启。
 
 写入的亮度等级在设备重启后保留。Fallback 由产品定义。
 
 ## 7 命令
 
-| ID | Name | Direction | Response | Access | Conformance |
-| --- | --- | --- | --- | --- | --- |
+本版本未定义命令。
 
 ## 8 事件
 
-| ID | Name | Priority | Quality | Access | Conformance |
-| --- | --- | --- | --- | --- | --- |
+本版本未定义事件。

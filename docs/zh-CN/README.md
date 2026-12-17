@@ -20,7 +20,7 @@
 | Cluster ID | Cluster | Features | 数据类型 | 属性 | 命令 | 事件 |
 | --- | --- | --- | --- | --- | --- | --- |
 | `0x120BFE90` | [温湿度](TemperatureHumidityCluster.md) | [Features](TemperatureHumidityCluster.md#4-features) | [数据类型](TemperatureHumidityCluster.md#5-数据类型) | [属性](TemperatureHumidityCluster.md#6-属性) | [命令](TemperatureHumidityCluster.md#7-命令) | [事件](TemperatureHumidityCluster.md#8-事件) |
-| `0x120BFE91` | [烟雾与 CO](SmokeCOCluster.md) | [Features](SmokeCOCluster.md#4-features) | [数据类型](SmokeCOCluster.md#5-数据类型) | [属性](SmokeCOCluster.md#6-属性) | — | — |
+| `0x120BFE91` | [烟雾与 CO](SmokeCOCluster.md) | [Features](SmokeCOCluster.md#4-features) | [数据类型](SmokeCOCluster.md#5-数据类型) | [属性](SmokeCOCluster.md#6-属性) | [命令](SmokeCOCluster.md#7-命令) | [事件](SmokeCOCluster.md#8-事件) |
 | `0x120BFE92` | [视觉指示](VisualIndicatorCluster.md) | [Features](VisualIndicatorCluster.md#4-features) | [数据类型](VisualIndicatorCluster.md#5-数据类型) | [属性](VisualIndicatorCluster.md#6-属性) | [命令](VisualIndicatorCluster.md#7-命令) | [事件](VisualIndicatorCluster.md#8-事件) |
 | `0x120BFE93` | [声音](SoundCluster.md) | [Features](SoundCluster.md#4-features) | [数据类型](SoundCluster.md#5-数据类型) | [属性](SoundCluster.md#6-属性) | [命令](SoundCluster.md#7-命令) | [事件](SoundCluster.md#8-事件) |
 | `0x120BFEFF` | [系统设置](SystemSettingsCluster.md) | [Features](SystemSettingsCluster.md#4-features) | [数据类型](SystemSettingsCluster.md#5-数据类型) | [属性](SystemSettingsCluster.md#6-属性) | [命令](SystemSettingsCluster.md#7-命令) | [事件](SystemSettingsCluster.md#8-事件) |
@@ -89,10 +89,12 @@ Fallback 可以用于可选字段缺失、新旧版本兼容、应用启动前�
 
 | 符号 | 含义 |
 | --- | --- |
-| M | Mandatory，实现该 Cluster 时必须支持。 |
+| M | Mandatory，必须支持。 |
 | O | Optional，实现方可以选择支持；一旦支持，就必须遵循对应定义。 |
 | O.a | 属于选择组 a 的可选项。该组必须且只能支持一项。 |
 | O.a+ | 属于选择组 a 的可选项；该组至少支持一项，可以支持多项。 |
+
+命令和结构体的字段有各自的 Conformance。字段标为 `M` 时，发送该命令或编码该结构体时必须包含该字段。例如，`PermitChildDeviceJoin` 命令可选，但调用时必须提供 `Duration`。
 
 `O.a+` 中，`O` 表示可选，`.a` 表示属于选择组 a，`+` 表示该组至少支持一项。`a` 是组标识，同组项目使用相同标识。
 

@@ -11,9 +11,11 @@
 - [5 数据类型](#5-数据类型)
   - [5.1 SmokeParticleTypeEnum](#51-smokeparticletypeenum)
 - [6 属性](#6-属性)
-  - [6.0 SmokeRawValue 属性](#60-smokerawvalue-属性)
-  - [6.1 SmokeParticleType 属性](#61-smokeparticletype-属性)
-- [7 标准接口参考](#7-标准接口参考)
+  - [6.1 SmokeRawValue 属性](#61-smokerawvalue-属性)
+  - [6.2 SmokeParticleType 属性](#62-smokeparticletype-属性)
+- [7 命令](#7-命令)
+- [8 事件](#8-事件)
+- [9 标准接口参考](#9-标准接口参考)
 
 ## 1 概述
 
@@ -58,20 +60,28 @@
 
 | ID | Name | Type | Constraint | Quality | Fallback | Access | Conformance |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0x0000 | SmokeRawValue | list[uint8] | 待定 | X | null | R V | O |
+| 0x0000 | SmokeRawValue | octstr | max 512 | X | null | R V | O |
 | 0x0001 | SmokeParticleType | SmokeParticleTypeEnum | 0 to 4 | X | null | R V | O |
 
-### 6.0 SmokeRawValue 属性
+### 6.1 SmokeRawValue 属性
 
-烟雾传感器的 AD 采样数值，类型为 list[uint8]，单位为 ADC 计数。
+本属性表示烟雾传感器的原始采样数据，采用变长字节串表示，最大长度为 512 字节。数据格式及各字节的含义由产品定义。无法获得有效采样数据时返回 `null`。
 
-### 6.1 SmokeParticleType 属性
+### 6.2 SmokeParticleType 属性
 
-本属性报告烟雾传感器识别的颗粒类型，取值见 `SmokeParticleTypeEnum`。默认值为 0（正常）。无法确定颗粒类型时返回 `null`。
+本属性表示烟雾传感器识别的颗粒类型，取值见 `SmokeParticleTypeEnum`。无法确定颗粒类型时返回 `null`。
 
-颗粒类型不直接覆盖烟雾报警状态。水雾与烟雾同时存在时的判定策略后续确定。
+颗粒类型不直接决定烟雾报警状态。
 
-## 7 标准接口参考
+## 7 命令
+
+本版本未定义命令。
+
+## 8 事件
+
+本版本未定义事件。
+
+## 9 标准接口参考
 
 - [Smoke CO Alarm Cluster 定义](https://github.com/project-chip/connectedhomeip/blob/v1.6.0.0/src/app/zap-templates/zcl/data-model/chip/smoke-co-alarm-cluster.xml)。
 - [浓度测量模型及 provisional 烟雾浓度定义](https://github.com/project-chip/connectedhomeip/blob/v1.6.0.0/src/app/zap-templates/zcl/data-model/chip/concentration-measurement-cluster.xml)。

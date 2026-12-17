@@ -39,8 +39,7 @@
 
 ## 4 Features
 
-| Bit | Code | Feature | Conformance | 说明 |
-| --- | --- | --- | --- | --- |
+本版本未定义 Feature，`FeatureMap` 为 `0`。
 
 ## 5 数据类型
 
@@ -78,11 +77,11 @@ bit 7 保留，置为 `0`。
 
 | ID | Name | Type | Constraint | Quality | Fallback | Access | Conformance |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0x0000 | VolumePercent | percent | 0 to 100 | N | MS | RW VM | O.a+ |
-| 0x0001 | VolumeLevel | VolumeLevelEnum | all | N | MS | RW VM | O.a+ |
-| 0x0002 | SupportedSounds | SoundBitmap | 0x01 to 0x7F | F | MS | R V | M |
+| 0x0000 | VolumePercent | percent | 0 to 100 | N | MS | RW VM | O |
+| 0x0001 | VolumeLevel | VolumeLevelEnum | 0 to 2 | N | MS | RW VM | O |
+| 0x0002 | SupportedSounds | SoundBitmap | 0x01 to 0x7F | F | MS | R V | O |
 
-产品应至少实现 `VolumePercent` 和 `VolumeLevel` 中的一项，也可以同时实现两项。网关通过 `AttributeList` 确定可用的音量设置。`Mute` 命令保持整机音量设置值。
+两个音量属性均可独立实现。若均未实现，播放音量由产品决定。网关通过 `AttributeList` 确定可用的音量设置。`Mute` 命令保持整机音量设置值。
 
 同时实现两项时，它们控制同一个整机音量。百分比与档位的对应关系由产品定义，包括 `0%` 时的档位读回值。写入任一属性后，另一属性应按该对应关系反映更新后的音量。
 
@@ -104,11 +103,11 @@ bit 7 保留，置为 `0`。
 
 | ID | Name | Direction | Response | Access | Conformance |
 | --- | --- | --- | --- | --- | --- |
-| 0x00 | StartSiren | client → server | Y | O | M |
-| 0x01 | StopSiren | client → server | Y | O | M |
+| 0x00 | StartSiren | client → server | Y | O | O |
+| 0x01 | StopSiren | client → server | Y | O | O |
 | 0x02 | Mute | client → server | Y | O | O |
 
-以上命令通过状态响应返回执行结果。
+实现 `StartSiren` 命令的设备应同时实现 `StopSiren` 命令。以上命令通过状态响应返回执行结果。
 
 ### 7.1 StartSiren 命令
 
@@ -116,8 +115,8 @@ bit 7 保留，置为 `0`。
 
 | ID | Name | Type | Constraint | Conformance | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Sound | SoundBitmap | desc | M | 本次播放的声音。恰好设置一个位，且该位须在 `SupportedSounds` 中置位。 |
-| 2 | Duration | uint32 | min 1 | M | 本次播放的持续时间，单位为秒。 |
+| 0 | Sound | SoundBitmap | desc | M | 本次播放的声音。仅设置一个设备支持的声音位。若实现了 `SupportedSounds`，该位须在其中置位。 |
+| 1 | Duration | uint32 | min 1 | M | 本次播放的持续时间，单位为秒。 |
 
 ### 7.2 StopSiren 命令
 
@@ -134,5 +133,4 @@ bit 7 保留，置为 `0`。
 
 ## 8 事件
 
-| ID | Name | Priority | Quality | Access | Conformance |
-| --- | --- | --- | --- | --- | --- |
+本版本未定义事件。

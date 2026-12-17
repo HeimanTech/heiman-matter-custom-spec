@@ -20,7 +20,7 @@ Use the cluster index to jump directly to a section of each specification.
 | Cluster ID | Cluster | Features | Data Types | Attributes | Commands | Events |
 | --- | --- | --- | --- | --- | --- | --- |
 | `0x120BFE90` | [Temperature and Humidity](TemperatureHumidityCluster.md) | [Features](TemperatureHumidityCluster.md#4-features) | [Data Types](TemperatureHumidityCluster.md#5-data-types) | [Attributes](TemperatureHumidityCluster.md#6-attributes) | [Commands](TemperatureHumidityCluster.md#7-commands) | [Events](TemperatureHumidityCluster.md#8-events) |
-| `0x120BFE91` | [Smoke and Carbon Monoxide](SmokeCOCluster.md) | [Features](SmokeCOCluster.md#4-features) | [Data Types](SmokeCOCluster.md#5-data-types) | [Attributes](SmokeCOCluster.md#6-attributes) | — | — |
+| `0x120BFE91` | [Smoke and Carbon Monoxide](SmokeCOCluster.md) | [Features](SmokeCOCluster.md#4-features) | [Data Types](SmokeCOCluster.md#5-data-types) | [Attributes](SmokeCOCluster.md#6-attributes) | [Commands](SmokeCOCluster.md#7-commands) | [Events](SmokeCOCluster.md#8-events) |
 | `0x120BFE92` | [Visual Indicator](VisualIndicatorCluster.md) | [Features](VisualIndicatorCluster.md#4-features) | [Data Types](VisualIndicatorCluster.md#5-data-types) | [Attributes](VisualIndicatorCluster.md#6-attributes) | [Commands](VisualIndicatorCluster.md#7-commands) | [Events](VisualIndicatorCluster.md#8-events) |
 | `0x120BFE93` | [Sound](SoundCluster.md) | [Features](SoundCluster.md#4-features) | [Data Types](SoundCluster.md#5-data-types) | [Attributes](SoundCluster.md#6-attributes) | [Commands](SoundCluster.md#7-commands) | [Events](SoundCluster.md#8-events) |
 | `0x120BFEFF` | [System Settings](SystemSettingsCluster.md) | [Features](SystemSettingsCluster.md#4-features) | [Data Types](SystemSettingsCluster.md#5-data-types) | [Attributes](SystemSettingsCluster.md#6-attributes) | [Commands](SystemSettingsCluster.md#7-commands) | [Events](SystemSettingsCluster.md#8-events) |
@@ -89,10 +89,12 @@ The factory default, a value restored from persistent storage, and the fallback 
 
 | Symbol | Meaning |
 | --- | --- |
-| M | Mandatory. An implementation of the cluster must support the entry. |
+| M | Mandatory. Support is required. |
 | O | Optional. An implementation that supports the entry must follow its definition. |
 | O.a | A member of choice group a. The implementation must support exactly one member of the group. |
 | O.a+ | A member of choice group a. The implementation must support at least one member of the group and may support more than one. |
+
+Command and struct fields have their own conformance requirements. A sender shall include each field marked `M` when sending the command or encoding the struct. For example, `PermitChildDeviceJoin` is optional, but every invocation requires `Duration`.
 
 In `O.a+`, `O` means optional, `.a` identifies choice group a, and `+` allows more than one selection. Entries with the same letter belong to the same group.
 

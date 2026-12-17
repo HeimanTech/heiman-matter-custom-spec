@@ -36,10 +36,7 @@
 
 ## 4 Features
 
-本版本的 `FeatureMap` 值为 `0`。
-
-| Bit | Code | Feature | Conformance | 说明 |
-| --- | --- | --- | --- | --- |
+本版本未定义 Feature，`FeatureMap` 为 `0`。
 
 ## 5 数据类型
 
@@ -58,19 +55,19 @@
 
 | ID | Name | Type | Constraint | Quality | Fallback | Access | Conformance |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0x0000 | DoNotDisturbEnabled | boolean | all | N | false | RW VM | M |
-| 0x0001 | DoNotDisturbSchedule | DoNotDisturbScheduleStruct | desc | N | MS | RW VM | M |
+| 0x0000 | DoNotDisturbEnabled | boolean | all | N | false | RW VM | O |
+| 0x0001 | DoNotDisturbSchedule | DoNotDisturbScheduleStruct | desc | N | MS | RW VM | O |
 | 0x0002 | DiagnosticsEnable | boolean | all | N | false | RW VM | O |
 
 ### 6.1 DoNotDisturbEnabled 属性
 
-本属性用于读取和设置每日免打扰时段的使能状态。设为 `true` 时，设备按 `DoNotDisturbSchedule` 判断当前是否处于免打扰时段。设为 `false` 时，设备退出免打扰，并保留已设置的时段。出厂默认值为 `false`。
+本属性用于读取和设置每日免打扰时段的使能状态。设为 `true` 时，设备按照 `DoNotDisturbSchedule` 执行免打扰。未实现该时段属性时，适用时段由产品定义。设为 `false` 时，设备退出免打扰，并保留已设置的时段。出厂默认值为 `false`。
 
 免打扰生效时，设备应抑制产品规定纳入免打扰的声音和闪灯提示。产品应明确受影响的提示和报警输出。设备自身检测触发的报警按对应报警功能的规则处理。
 
 ### 6.2 DoNotDisturbSchedule 属性
 
-本属性用于读取和设置每日免打扰时段。客户端应在一次属性写入中提供完整的 `StartMinute` 和 `EndMinute`。任一字段超出范围或两个字段相等时，设备应拒绝写入并保留原时段。
+本属性用于读取和设置每日免打扰时段。未实现 `DoNotDisturbEnabled` 时，产品应明确时段的启用条件。客户端应在一次属性写入中提供完整的 `StartMinute` 和 `EndMinute`。任一字段超出范围或两个字段相等时，设备应拒绝写入并保留原时段。
 
 `StartMinute` 小于 `EndMinute` 时，时段在同一天内结束。`StartMinute` 大于 `EndMinute` 时，时段跨午夜，至次日 `EndMinute` 结束。例如，`{1200, 480}` 表示每天 20:00 开始，次日 08:00 结束。出厂默认时段为 `{1200, 480}`，Fallback 由产品定义。
 
@@ -96,15 +93,14 @@
 
 | ID | Name | Type | Constraint | Conformance | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| 0 | Duration | uint8_t | desc | M | 开窗时长，单位为秒。`0` 表示关闭窗口，`1`～`254` 表示定时开窗，且不得超过产品支持的最长时长。 |
+| 0 | Duration | uint8 | 0 to 254 | M | 开窗时长，单位为秒。`0` 表示关闭窗口，`1`～`254` 表示定时开窗，且不得超过产品支持的最长时长。 |
 
 使用有效的正值开窗时，网关从命令成功执行时开始计时。窗口已打开时，新的开窗命令以本次时长重新计时。计时到期或网关重启时关闭窗口。窗口已关闭时，关窗请求返回成功。
 
 网关通过状态响应返回开窗或关窗的执行结果。子设备加入的结果由其入网流程确定。
 
-当Duration为255时，表示一直打开窗口，设置为0时关闭。目前暂不支持设置为255。
+本版本不支持无限期开窗。网关应拒绝 `Duration` 为 `255` 的请求。
 
 ## 8 事件
 
-| ID | Name | Priority | Quality | Access | Conformance |
-| --- | --- | --- | --- | --- | --- |
+本版本未定义事件。
