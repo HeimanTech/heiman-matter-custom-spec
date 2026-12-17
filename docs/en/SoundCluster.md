@@ -39,8 +39,7 @@ This cluster defines manufacturer-specific controls for sound output.
 
 ## 4 Features
 
-| Bit | Code | Feature | Conformance | Description |
-| --- | --- | --- | --- | --- |
+This revision defines no features. `FeatureMap` is `0`.
 
 ## 5 Data Types
 
@@ -78,11 +77,11 @@ Field names and symbols follow the [repository conventions](README.md).
 
 | ID | Name | Type | Constraint | Quality | Fallback | Access | Conformance |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0x0000 | VolumePercent | percent | 0 to 100 | N | MS | RW VM | O.a+ |
-| 0x0001 | VolumeLevel | VolumeLevelEnum | all | N | MS | RW VM | O.a+ |
-| 0x0002 | SupportedSounds | SoundBitmap | 0x01 to 0x7F | F | MS | R V | M |
+| 0x0000 | VolumePercent | percent | 0 to 100 | N | MS | RW VM | O |
+| 0x0001 | VolumeLevel | VolumeLevelEnum | 0 to 2 | N | MS | RW VM | O |
+| 0x0002 | SupportedSounds | SoundBitmap | 0x01 to 0x7F | F | MS | R V | O |
 
-A product shall implement at least one of `VolumePercent` and `VolumeLevel`. It may implement both. The gateway can use `AttributeList` to identify the available volume controls. The `Mute` command preserves the configured device-wide volume.
+Each volume attribute is optional. If neither is implemented, the product determines the playback volume. The gateway can use `AttributeList` to identify the available volume controls. The `Mute` command preserves the configured device-wide volume.
 
 When both attributes are implemented, they control the same device-wide volume. The product defines the mapping between percentages and levels, including the level returned at `0%`. After either attribute is written, the other shall reflect the updated volume according to that mapping.
 
@@ -104,11 +103,11 @@ This attribute identifies the sounds the device can play. Each sound has its own
 
 | ID | Name | Direction | Response | Access | Conformance |
 | --- | --- | --- | --- | --- | --- |
-| 0x00 | StartSiren | client → server | Y | O | M |
-| 0x01 | StopSiren | client → server | Y | O | M |
+| 0x00 | StartSiren | client → server | Y | O | O |
+| 0x01 | StopSiren | client → server | Y | O | O |
 | 0x02 | Mute | client → server | Y | O | O |
 
-These commands return their execution result through a status response.
+Devices that implement `StartSiren` shall also implement `StopSiren`. These commands return their execution result through a status response.
 
 ### 7.1 StartSiren Command
 
@@ -116,8 +115,8 @@ This command requests playback of the selected sound at the current device-wide 
 
 | ID | Name | Type | Constraint | Conformance | Description |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Sound | SoundBitmap | desc | M | Sound to play. Exactly one bit shall be set, and that bit shall also be set in `SupportedSounds`. |
-| 2 | Duration | uint32 | min 1 | M | Playback duration in seconds. |
+| 0 | Sound | SoundBitmap | desc | M | Set exactly one bit for a sound the device supports. If the device implements `SupportedSounds`, the same bit shall be set in that attribute. |
+| 1 | Duration | uint32 | min 1 | M | Playback duration in seconds. |
 
 ### 7.2 StopSiren Command
 
@@ -134,5 +133,4 @@ When muting is enabled, the device silences eligible sound outputs for the speci
 
 ## 8 Events
 
-| ID | Name | Priority | Quality | Access | Conformance |
-| --- | --- | --- | --- | --- | --- |
+This revision defines no events.

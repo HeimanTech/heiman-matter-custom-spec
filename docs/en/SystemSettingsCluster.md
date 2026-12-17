@@ -36,10 +36,7 @@ This cluster defines manufacturer-specific settings that apply to the device as 
 
 ## 4 Features
 
-`FeatureMap` is `0` in this revision.
-
-| Bit | Code | Feature | Conformance | Description |
-| --- | --- | --- | --- | --- |
+This revision defines no features. `FeatureMap` is `0`.
 
 ## 5 Data Types
 
@@ -58,19 +55,19 @@ Field names and symbols follow the [repository conventions](README.md).
 
 | ID | Name | Type | Constraint | Quality | Fallback | Access | Conformance |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0x0000 | DoNotDisturbEnabled | boolean | all | N | false | RW VM | M |
-| 0x0001 | DoNotDisturbSchedule | DoNotDisturbScheduleStruct | desc | N | MS | RW VM | M |
+| 0x0000 | DoNotDisturbEnabled | boolean | all | N | false | RW VM | O |
+| 0x0001 | DoNotDisturbSchedule | DoNotDisturbScheduleStruct | desc | N | MS | RW VM | O |
 | 0x0002 | DiagnosticsEnable | boolean | all | N | false | RW VM | O |
 
 ### 6.1 DoNotDisturbEnabled Attribute
 
-This attribute controls whether the daily Do Not Disturb schedule is enabled. When set to `true`, the device uses `DoNotDisturbSchedule` to determine whether Do Not Disturb is currently active. When set to `false`, the device exits Do Not Disturb and retains the configured schedule. The factory default is `false`.
+This attribute controls whether the daily Do Not Disturb schedule is enabled. When set to `true`, the device uses `DoNotDisturbSchedule` to determine whether Do Not Disturb is currently active. If the device does not implement that attribute, the product defines the interval. When set to `false`, the device exits Do Not Disturb and retains the configured schedule. The factory default is `false`.
 
 While Do Not Disturb is active, the device shall suppress the audible and flashing-light notifications designated by the product. The product shall identify the affected notifications and alarm outputs. Alarms triggered by the device's own detection shall follow the rules of the corresponding alarm function.
 
 ### 6.2 DoNotDisturbSchedule Attribute
 
-This attribute stores the daily Do Not Disturb interval. The client shall provide both `StartMinute` and `EndMinute` in a single attribute write. If either field is out of range, or if both fields are equal, the device shall reject the write and retain the previous interval.
+This attribute stores the daily Do Not Disturb interval. If the device does not implement `DoNotDisturbEnabled`, the product shall specify when the schedule applies. The client shall provide both `StartMinute` and `EndMinute` in a single attribute write. If either field is out of range, or if both fields are equal, the device shall reject the write and retain the previous interval.
 
 If `StartMinute` is less than `EndMinute`, the interval ends on the same day. If `StartMinute` is greater than `EndMinute`, the interval crosses midnight and ends the following day. For example, `{1200, 480}` runs from 20:00 each day until 08:00 the next day. The factory default is `{1200, 480}`. The fallback is product-defined.
 
@@ -96,15 +93,14 @@ This command opens or closes the join window for child devices managed by the ga
 
 | ID | Name | Type | Constraint | Conformance | Description |
 | --- | --- | --- | --- | --- | --- |
-| 0 | Duration | uint8_t | desc | M | Window duration in seconds. `0` closes the window. Values from `1` to `254` open a timed window and shall be within the product's supported maximum. |
+| 0 | Duration | uint8 | 0 to 254 | M | Window duration in seconds. `0` closes the window. Values from `1` to `254` open a timed window and shall be within the product's supported maximum. |
 
 For a valid timed request, the gateway shall start the timer when the command succeeds. If the window is already open, the gateway shall restart the timer using the new duration. The gateway shall close the window when the timer expires or when the gateway reboots. A request to close an already closed window returns success.
 
 The gateway returns the result of opening or closing the window through a status response. The child-device joining procedure determines the result of each device's join attempt.
 
-A value of `255` denotes an indefinitely open window, closed with `Duration` set to `0`. This revision accepts only values from `0` to `254`, subject to the product's timed-window limit.
+This revision does not support an indefinitely open window. The gateway shall reject requests with `Duration` set to `255`.
 
 ## 8 Events
 
-| ID | Name | Priority | Quality | Access | Conformance |
-| --- | --- | --- | --- | --- | --- |
+This revision defines no events.

@@ -11,9 +11,11 @@
 - [5 Data Types](#5-data-types)
   - [5.1 SmokeParticleTypeEnum](#51-smokeparticletypeenum)
 - [6 Attributes](#6-attributes)
-  - [6.0 SmokeRawValue Attribute](#60-smokerawvalue-attribute)
-  - [6.1 SmokeParticleType Attribute](#61-smokeparticletype-attribute)
-- [7 Standard Interface References](#7-standard-interface-references)
+  - [6.1 SmokeRawValue Attribute](#61-smokerawvalue-attribute)
+  - [6.2 SmokeParticleType Attribute](#62-smokeparticletype-attribute)
+- [7 Commands](#7-commands)
+- [8 Events](#8-events)
+- [9 Standard Interface References](#9-standard-interface-references)
 
 ## 1 Overview
 
@@ -58,20 +60,28 @@ Field names and symbols follow the [repository conventions](README.md).
 
 | ID | Name | Type | Constraint | Quality | Fallback | Access | Conformance |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0x0000 | SmokeRawValue | list[uint8] | TBD | X | null | R V | O |
+| 0x0000 | SmokeRawValue | octstr | max 64 | X | null | R V | O |
 | 0x0001 | SmokeParticleType | SmokeParticleTypeEnum | 0 to 4 | X | null | R V | O |
 
-### 6.0 SmokeRawValue Attribute
+### 6.1 SmokeRawValue Attribute
 
-The smoke sensor's ADC samples as a list of uint8 values in ADC counts.
+This attribute contains raw smoke sensor data encoded as a variable-length octet string of up to 64 bytes. The product defines the data format and the meaning of each byte. The device returns `null` when valid sample data is unavailable.
 
-### 6.1 SmokeParticleType Attribute
+### 6.2 SmokeParticleType Attribute
 
-This attribute reports the particle type identified by the smoke sensor, as defined by `SmokeParticleTypeEnum`. It defaults to 0 (Normal). The sensor reports `null` when it cannot determine the particle type.
+This attribute reports the particle type identified by the smoke sensor, as defined by `SmokeParticleTypeEnum`. The device returns `null` when it cannot determine the particle type.
 
-The particle type does not directly override the smoke alarm state. The decision policy for simultaneous water mist and smoke is pending.
+The particle type does not directly determine the smoke alarm state.
 
-## 7 Standard Interface References
+## 7 Commands
+
+This revision defines no commands.
+
+## 8 Events
+
+This revision defines no events.
+
+## 9 Standard Interface References
 
 - [Smoke CO Alarm cluster definition](https://github.com/project-chip/connectedhomeip/blob/v1.6.0.0/src/app/zap-templates/zcl/data-model/chip/smoke-co-alarm-cluster.xml).
 - [Concentration measurement model and provisional smoke concentration definition](https://github.com/project-chip/connectedhomeip/blob/v1.6.0.0/src/app/zap-templates/zcl/data-model/chip/concentration-measurement-cluster.xml).
