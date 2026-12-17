@@ -60,12 +60,12 @@
 
 | ID | Name | Type | Constraint | Quality | Fallback | Access | Conformance |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0x0000 | SmokeRawValue | octstr | max 64 | X | null | R V | O |
+| 0x0000 | SmokeRawValue | octstr | max 512 | X | null | R V | O |
 | 0x0001 | SmokeParticleType | SmokeParticleTypeEnum | 0 to 4 | X | null | R V | O |
 
 ### 6.1 SmokeRawValue 属性
 
-本属性表示烟雾传感器的原始采样数据，采用变长字节串表示，最大长度为 64 字节。数据格式及各字节的含义由产品定义。无法获得有效采样数据时返回 `null`。
+本属性表示烟雾传感器的原始采样数据，采用变长字节串表示，最大长度为 512 字节。数据格式及各字节的含义由产品定义。无法获得有效采样数据时返回 `null`。
 
 ### 6.2 SmokeParticleType 属性
 

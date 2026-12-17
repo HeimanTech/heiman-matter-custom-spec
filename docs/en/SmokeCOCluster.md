@@ -60,12 +60,12 @@ Field names and symbols follow the [repository conventions](README.md).
 
 | ID | Name | Type | Constraint | Quality | Fallback | Access | Conformance |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0x0000 | SmokeRawValue | octstr | max 64 | X | null | R V | O |
+| 0x0000 | SmokeRawValue | octstr | max 512 | X | null | R V | O |
 | 0x0001 | SmokeParticleType | SmokeParticleTypeEnum | 0 to 4 | X | null | R V | O |
 
 ### 6.1 SmokeRawValue Attribute
 
-This attribute contains raw smoke sensor data encoded as a variable-length octet string of up to 64 bytes. The product defines the data format and the meaning of each byte. The device returns `null` when valid sample data is unavailable.
+This attribute contains raw smoke sensor data encoded as a variable-length octet string of up to 512 bytes. The product defines the data format and the meaning of each byte. The device returns `null` when valid sample data is unavailable.
 
 ### 6.2 SmokeParticleType Attribute
 
