@@ -64,23 +64,23 @@ Field names and symbols follow the [repository conventions](README.md). All attr
 | 0x0000 | TemperatureOffset | int16 | -1500 to 1500 | N | 0 | RW VM | O |
 | 0x0001 | HumidityOffset | int16 | -1500 to 1500 | N | 0 | RW VM | O |
 | 0x0002 | DewPointTemperature | int16 | desc | X | null | R V | O |
-| 0x0003 | DewPointHighThreshold | int16 | desc | N | MS | RW VM | O |
-| 0x0004 | DewPointLowThreshold | int16 | desc | N | MS | RW VM | O |
+| 0x0003 | DewPointHighThreshold | int16 | -5000 to 5000 | N | MS | RW VM | O |
+| 0x0004 | DewPointLowThreshold | int16 | -5000 to 5000 | N | MS | RW VM | O |
 | 0x0005 | TemperatureHumidityIndex | int16 | desc | X | null | R V | O |
-| 0x0006 | THILowThreshold | int16 | desc | N | MS | RW VM | O |
-| 0x0007 | THIHighThreshold | int16 | desc | N | MS | RW VM | O |
+| 0x0006 | THILowThreshold | int16 | 40 to 100 | N | MS | RW VM | O |
+| 0x0007 | THIHighThreshold | int16 | 40 to 100 | N | MS | RW VM | O |
 | 0x0008 | HeatIndex | int16 | desc | X | null | R V | O |
-| 0x0009 | HeatIndexHighThreshold | int16 | desc | N | MS | RW VM | O |
-| 0x000A | HeatIndexLowThreshold | int16 | desc | N | MS | RW VM | O |
-| 0x000B | TemperatureHighThreshold | int16 | desc | N | MS | RW VM | O |
-| 0x000C | HumidityHighThreshold | uint16 | 0 to 10000 | N | MS | RW VM | O |
-| 0x000D | TemperatureLowThreshold | int16 | desc | N | MS | RW VM | O |
-| 0x000E | HumidityLowThreshold | uint16 | 0 to 10000 | N | MS | RW VM | O |
+| 0x0009 | HeatIndexHighThreshold | int16 | -1000 to 5000 | N | MS | RW VM | O |
+| 0x000A | HeatIndexLowThreshold | int16 | -1000 to 5000 | N | MS | RW VM | O |
+| 0x000B | TemperatureHighThreshold | int16 | -1000 to 5500 | N | MS | RW VM | O |
+| 0x000C | HumidityHighThreshold | uint16 | 100 to 9900 | N | MS | RW VM | O |
+| 0x000D | TemperatureLowThreshold | int16 | -1000 to 5500 | N | MS | RW VM | O |
+| 0x000E | HumidityLowThreshold | uint16 | 100 to 9900 | N | MS | RW VM | O |
 | 0x000F | VPD | uint16 | min 0 | X | null | R V | O |
-| 0x0010 | VPDHighThreshold | uint16 | desc | N | MS | RW VM | O |
-| 0x0011 | VPDLowThreshold | uint16 | desc | N | MS | RW VM | O |
+| 0x0010 | VPDHighThreshold | uint16 | 10 to 1000 | N | MS | RW VM | O |
+| 0x0011 | VPDLowThreshold | uint16 | 10 to 1000 | N | MS | RW VM | O |
 
-Each threshold uses the same unit and scale as its corresponding measurement. Products shall specify the measurement range, writable threshold range, and step size. A product may implement either threshold independently. When both are implemented, the low threshold shall be less than the high threshold.
+Each threshold uses the same unit and scale as its corresponding measurement. The threshold limits are inclusive and apply only to alarm settings. Products may restrict writes to a narrower range and shall specify the supported write range, step size, and measurement range. A product may implement either threshold independently. When both are implemented, the low threshold shall be less than the high threshold.
 
 ### 6.1 TemperatureOffset Attribute
 
@@ -100,11 +100,11 @@ The dew point temperature is expressed in units of 0.01 °C. For example, `2350`
 
 ### 6.4 DewPointHighThreshold Attribute
 
-The upper dew point alarm threshold is expressed in units of 0.01 °C.
+The upper dew point alarm threshold is expressed in units of 0.01 °C. The range is -50.00 to 50.00 °C.
 
 ### 6.5 DewPointLowThreshold Attribute
 
-The lower dew point alarm threshold is expressed in units of 0.01 °C.
+The lower dew point alarm threshold is expressed in units of 0.01 °C. The range is -50.00 to 50.00 °C.
 
 ### 6.6 TemperatureHumidityIndex Attribute
 
@@ -112,11 +112,11 @@ This attribute reports the current temperature-humidity index (THI). The index i
 
 ### 6.7 THILowThreshold Attribute
 
-The lower THI alarm threshold uses the same encoding as `TemperatureHumidityIndex`.
+The lower THI alarm threshold uses the same encoding as `TemperatureHumidityIndex`. The range is 40 to 100.
 
 ### 6.8 THIHighThreshold Attribute
 
-The upper THI alarm threshold uses the same encoding as `TemperatureHumidityIndex`.
+The upper THI alarm threshold uses the same encoding as `TemperatureHumidityIndex`. The range is 40 to 100.
 
 ### 6.9 HeatIndex Attribute
 
@@ -124,27 +124,27 @@ The apparent temperature is expressed in units of 0.01 °C. For example, `2650` 
 
 ### 6.10 HeatIndexHighThreshold Attribute
 
-The upper apparent temperature alarm threshold is expressed in units of 0.01 °C.
+The upper apparent temperature alarm threshold is expressed in units of 0.01 °C. The range is -10.00 to 50.00 °C.
 
 ### 6.11 HeatIndexLowThreshold Attribute
 
-The lower apparent temperature alarm threshold is expressed in units of 0.01 °C.
+The lower apparent temperature alarm threshold is expressed in units of 0.01 °C. The range is -10.00 to 50.00 °C.
 
 ### 6.12 TemperatureHighThreshold Attribute
 
-The upper air temperature alarm threshold is expressed in units of 0.01 °C.
+The upper air temperature alarm threshold is expressed in units of 0.01 °C. The range is -10.00 to 55.00 °C.
 
 ### 6.13 HumidityHighThreshold Attribute
 
-The upper relative humidity alarm threshold is expressed in units of 0.01 %RH. For example, `8500` represents 85.00 %RH.
+The upper relative humidity alarm threshold is expressed in units of 0.01 %RH. The range is 1.00 to 99.00 %RH. For example, `8500` represents 85.00 %RH.
 
 ### 6.14 TemperatureLowThreshold Attribute
 
-The lower air temperature alarm threshold is expressed in units of 0.01 °C.
+The lower air temperature alarm threshold is expressed in units of 0.01 °C. The range is -10.00 to 55.00 °C.
 
 ### 6.15 HumidityLowThreshold Attribute
 
-The lower relative humidity alarm threshold is expressed in units of 0.01 %RH.
+The lower relative humidity alarm threshold is expressed in units of 0.01 %RH. The range is 1.00 to 99.00 %RH.
 
 ### 6.16 VPD Attribute
 
@@ -152,11 +152,11 @@ Vapor pressure deficit (VPD) is the difference between the saturation vapor pres
 
 ### 6.17 VPDHighThreshold Attribute
 
-The upper VPD alarm threshold is expressed in units of 0.01 kPa. For example, `110` represents 1.10 kPa.
+The upper VPD alarm threshold is expressed in units of 0.01 kPa. The range is 0.10 to 10.00 kPa. For example, `110` represents 1.10 kPa.
 
 ### 6.18 VPDLowThreshold Attribute
 
-The lower VPD alarm threshold is expressed in units of 0.01 kPa. For example, `60` represents 0.60 kPa.
+The lower VPD alarm threshold is expressed in units of 0.01 kPa. The range is 0.10 to 10.00 kPa. For example, `60` represents 0.60 kPa.
 
 ## 7 Commands
 
