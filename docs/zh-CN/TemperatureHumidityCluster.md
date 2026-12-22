@@ -64,23 +64,23 @@
 | 0x0000 | TemperatureOffset | int16 | -1500 to 1500 | N | 0 | RW VM | O |
 | 0x0001 | HumidityOffset | int16 | -1500 to 1500 | N | 0 | RW VM | O |
 | 0x0002 | DewPointTemperature | int16 | desc | X | null | R V | O |
-| 0x0003 | DewPointHighThreshold | int16 | desc | N | MS | RW VM | O |
-| 0x0004 | DewPointLowThreshold | int16 | desc | N | MS | RW VM | O |
+| 0x0003 | DewPointHighThreshold | int16 | -5000 to 5000 | N | MS | RW VM | O |
+| 0x0004 | DewPointLowThreshold | int16 | -5000 to 5000 | N | MS | RW VM | O |
 | 0x0005 | TemperatureHumidityIndex | int16 | desc | X | null | R V | O |
-| 0x0006 | THILowThreshold | int16 | desc | N | MS | RW VM | O |
-| 0x0007 | THIHighThreshold | int16 | desc | N | MS | RW VM | O |
+| 0x0006 | THILowThreshold | int16 | 40 to 100 | N | MS | RW VM | O |
+| 0x0007 | THIHighThreshold | int16 | 40 to 100 | N | MS | RW VM | O |
 | 0x0008 | HeatIndex | int16 | desc | X | null | R V | O |
-| 0x0009 | HeatIndexHighThreshold | int16 | desc | N | MS | RW VM | O |
-| 0x000A | HeatIndexLowThreshold | int16 | desc | N | MS | RW VM | O |
-| 0x000B | TemperatureHighThreshold | int16 | desc | N | MS | RW VM | O |
-| 0x000C | HumidityHighThreshold | uint16 | 0 to 10000 | N | MS | RW VM | O |
-| 0x000D | TemperatureLowThreshold | int16 | desc | N | MS | RW VM | O |
-| 0x000E | HumidityLowThreshold | uint16 | 0 to 10000 | N | MS | RW VM | O |
+| 0x0009 | HeatIndexHighThreshold | int16 | -1000 to 5000 | N | MS | RW VM | O |
+| 0x000A | HeatIndexLowThreshold | int16 | -1000 to 5000 | N | MS | RW VM | O |
+| 0x000B | TemperatureHighThreshold | int16 | -1000 to 5500 | N | MS | RW VM | O |
+| 0x000C | HumidityHighThreshold | uint16 | 100 to 9900 | N | MS | RW VM | O |
+| 0x000D | TemperatureLowThreshold | int16 | -1000 to 5500 | N | MS | RW VM | O |
+| 0x000E | HumidityLowThreshold | uint16 | 100 to 9900 | N | MS | RW VM | O |
 | 0x000F | VPD | uint16 | min 0 | X | null | R V | O |
-| 0x0010 | VPDHighThreshold | uint16 | desc | N | MS | RW VM | O |
-| 0x0011 | VPDLowThreshold | uint16 | desc | N | MS | RW VM | O |
+| 0x0010 | VPDHighThreshold | uint16 | 10 to 1000 | N | MS | RW VM | O |
+| 0x0011 | VPDLowThreshold | uint16 | 10 to 1000 | N | MS | RW VM | O |
 
-测量值与对应阈值采用相同的单位和编码比例。产品应明确测量范围、阈值的可写范围及设置步进。上、下阈值可独立实现，同时实现时下阈值应小于上阈值。
+测量值与对应阈值采用相同的单位和编码比例。表中的阈值范围包含两端，仅约束报警阈值，不限制测量值。产品可在此范围内进一步限制写入值，并应明确实际可写范围、设置步进和测量范围。上、下阈值可独立实现，同时实现时下阈值应小于上阈值。
 
 ### 6.1 TemperatureOffset 属性
 
@@ -100,11 +100,11 @@
 
 ### 6.4 DewPointHighThreshold 属性
 
-露点温度报警上阈值，单位为 0.01 °C。
+露点温度报警上阈值，单位为 0.01 °C，范围为 -50.00～50.00 °C。
 
 ### 6.5 DewPointLowThreshold 属性
 
-露点温度报警下阈值，单位为 0.01 °C。
+露点温度报警下阈值，单位为 0.01 °C，范围为 -50.00～50.00 °C。
 
 ### 6.6 TemperatureHumidityIndex 属性
 
@@ -112,11 +112,11 @@
 
 ### 6.7 THILowThreshold 属性
 
-温湿指数报警下阈值，编码方式与 `TemperatureHumidityIndex` 相同。
+温湿指数报警下阈值，编码方式与 `TemperatureHumidityIndex` 相同，范围为 40～100。
 
 ### 6.8 THIHighThreshold 属性
 
-温湿指数报警上阈值，编码方式与 `TemperatureHumidityIndex` 相同。
+温湿指数报警上阈值，编码方式与 `TemperatureHumidityIndex` 相同，范围为 40～100。
 
 ### 6.9 HeatIndex 属性
 
@@ -124,27 +124,27 @@
 
 ### 6.10 HeatIndexHighThreshold 属性
 
-体感温度报警上阈值，单位为 0.01 °C。
+体感温度报警上阈值，单位为 0.01 °C，范围为 -10.00～50.00 °C。
 
 ### 6.11 HeatIndexLowThreshold 属性
 
-体感温度报警下阈值，单位为 0.01 °C。
+体感温度报警下阈值，单位为 0.01 °C，范围为 -10.00～50.00 °C。
 
 ### 6.12 TemperatureHighThreshold 属性
 
-空气温度报警上阈值，单位为 0.01 °C。
+空气温度报警上阈值，单位为 0.01 °C，范围为 -10.00～55.00 °C。
 
 ### 6.13 HumidityHighThreshold 属性
 
-相对湿度报警上阈值，单位为 0.01 %RH。例如，`8500` 表示 85.00 %RH。
+相对湿度报警上阈值，单位为 0.01 %RH，范围为 1.00～99.00 %RH。例如，`8500` 表示 85.00 %RH。
 
 ### 6.14 TemperatureLowThreshold 属性
 
-空气温度报警下阈值，单位为 0.01 °C。
+空气温度报警下阈值，单位为 0.01 °C，范围为 -10.00～55.00 °C。
 
 ### 6.15 HumidityLowThreshold 属性
 
-相对湿度报警下阈值，单位为 0.01 %RH。
+相对湿度报警下阈值，单位为 0.01 %RH，范围为 1.00～99.00 %RH。
 
 ### 6.16 VPD 属性
 
@@ -152,11 +152,11 @@
 
 ### 6.17 VPDHighThreshold 属性
 
-饱和水汽压差报警上阈值，单位为 0.01 kPa。例如，`110` 表示 1.10 kPa。
+饱和水汽压差报警上阈值，单位为 0.01 kPa，范围为 0.10～10.00 kPa。例如，`110` 表示 1.10 kPa。
 
 ### 6.18 VPDLowThreshold 属性
 
-饱和水汽压差报警下阈值，单位为 0.01 kPa。例如，`60` 表示 0.60 kPa。
+饱和水汽压差报警下阈值，单位为 0.01 kPa，范围为 0.10～10.00 kPa。例如，`60` 表示 0.60 kPa。
 
 ## 7 命令
 
